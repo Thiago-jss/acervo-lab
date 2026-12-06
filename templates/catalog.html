@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% set is_equipment = kind == 'equipment' %}
+{% block title %}{{ 'Equipamentos' if is_equipment else 'Solicitantes' }}{% endblock %}
+{% block intro %}{{ 'Cadastre os itens do laboratório e consulte a disponibilidade de cada patrimônio.' if is_equipment else 'Cadastre as pessoas que podem retirar equipamentos no balcão.' }}{% endblock %}
+{% block body %}
+{% set key = 'asset_tag' if is_equipment else 'registration' %}
+<div class="grid"><section class="card"><h2>{{ 'Novo equipamento' if is_equipment else 'Novo solicitante' }}</h2><form method="post">
+<input type="hidden" name="token" value="{{ form_token }}"><label for="code">{{ 'Patrimônio' if is_equipment else 'Matrícula' }}</label>
+<input id="code" name="{{ key }}" maxlength="24" pattern="[A-Za-z0-9\-]+" required placeholder="{{ 'EQ-103' if is_equipment else 'MAT-003' }}" value="{{ request.form.get(key, '') }}">
+<label for="name">Nome</label><input id="name" name="name" maxlength="80" required value="{{ request.form.get('name', '') }}"><button>Cadastrar</button></form></section>
+<section class="card"><h2>{{ 'Acervo cadastrado' if is_equipment else 'Pessoas cadastradas' }}</h2>
+{% if rows %}<div class="scroll" tabindex="0" role="region" aria-label="Listagem de cadastros"><table><thead><tr><th scope="col">{{ 'Patrimônio' if is_equipment else 'Matrícula' }}</th><th scope="col">Nome</th>{% if is_equipment %}<th scope="col">Situação</th>{% endif %}</tr></thead><tbody>
+{% for row in rows %}<tr><td class="code">{{ row[key] }}</td><td>{{ row.name }}</td>{% if is_equipment %}<td><span class="pill {{ 'green' if row.available else 'amber' }}">{{ 'Disponível' if row.available else 'Emprestado' }}</span></td>{% endif %}</tr>{% endfor %}</tbody></table></div>
+{% else %}<p>Nenhum cadastro ainda.</p>{% endif %}</section></div>{% endblock %}

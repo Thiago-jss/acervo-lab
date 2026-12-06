@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Movimentações{% endblock %}
+{% block intro %}Acompanhe as retiradas, consulte o prazo e registre a devolução após receber o equipamento.{% endblock %}
+{% block body %}<section class="card"><h2>Histórico de empréstimos</h2>
+{% if rows %}<div class="scroll" tabindex="0" role="region" aria-label="Histórico de empréstimos"><table class="history"><thead><tr><th scope="col">Equipamento</th><th scope="col">Solicitante</th><th scope="col">Retirada</th><th scope="col">Prazo</th><th scope="col">Devolução</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><strong>{{ row.equipment_name }}</strong><br><span class="code">{{ row.asset_tag }}</span></td><td>{{ row.borrower_name }}</td><td>{{ row.checked_out_on|brdate }}</td><td>{{ row.due_on|brdate }}</td><td>{{ row.returned_on|brdate }}</td><td><span class="pill {{ 'green' if row.returned_on else 'amber' }}">{{ 'Devolvido' if row.returned_on else 'Em aberto' }}</span></td><td>{% if not row.returned_on %}<form method="post" action="{{ url_for('return_loan', loan_id=row.id) }}"><input type="hidden" name="token" value="{{ form_token }}"><button class="small">Registrar devolução</button></form>{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p>Nenhuma retirada registrada.</p>{% endif %}</section>{% endblock %}

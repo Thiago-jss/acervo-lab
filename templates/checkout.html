@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Nova retirada{% endblock %}
+{% block intro %}Vincule um equipamento disponível a um solicitante e defina a data prevista de devolução.{% endblock %}
+{% block body %}<section class="card form-card"><h2>Dados da retirada</h2>
+{% if items and people %}<form method="post"><input type="hidden" name="token" value="{{ form_token }}">
+<label for="equipment">Equipamento</label><select id="equipment" name="equipment_id" required><option value="">Selecione um patrimônio</option>{% for item in items %}<option value="{{ item.id }}" {% if request.form.get('equipment_id') == item.id|string %}selected{% endif %}>{{ item.asset_tag }} · {{ item.name }}</option>{% endfor %}</select>
+<label for="borrower">Solicitante</label><select id="borrower" name="borrower_id" required><option value="">Selecione uma pessoa</option>{% for person in people %}<option value="{{ person.id }}" {% if request.form.get('borrower_id') == person.id|string %}selected{% endif %}>{{ person.name }} · {{ person.registration }}</option>{% endfor %}</select>
+<label for="due">Devolução prevista</label><input id="due" name="due_on" type="date" required min="{{ today }}" value="{{ request.form.get('due_on', '') }}"><button>Confirmar retirada</button></form>
+{% else %}<p>Para registrar uma retirada, é necessário ter um equipamento disponível e um solicitante cadastrado.</p>{% endif %}</section>{% endblock %}
