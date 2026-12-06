@@ -1,0 +1,7 @@
+{
+  "CT01": "Confirmação exibida; EQ-103 permaneceu após recarga e foi confirmado no SQLite.",
+  "CT02": "Duplicidade avisada; inventário manteve os dois registros originais.",
+  "CT03": "Retirada confirmada e listada como Em aberto; prazo e devolução nula conferidos no banco.",
+  "CT04": "Segunda tentativa rejeitada; apenas um empréstimo em aberto no banco.",
+  "CT05": "Histórico atualizado para Devolvido; data gravada e EQ-101 disponível no acervo."
+}

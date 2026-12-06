@@ -1,0 +1,13 @@
+graph {
+ graph [rankdir=LR, bgcolor=white, pad=.15, ranksep=.6, nodesep=.22];
+ node [fontname="DejaVu Sans", fontsize=13, color="#466480", fontcolor="#192838"];
+ edge [color="#466480"];
+ actor [shape=box, style=rounded, label="«ator»\nAtendente do\nlaboratório"];
+ subgraph cluster_system {label="Acervo Lab"; fontname="DejaVu Sans Bold"; color="#466480"; style="rounded";
+ node [shape=ellipse, style=filled, fillcolor="#eef6fa", width=3.1];
+ uc1 [label="UC01 · Cadastrar equipamento"]; uc2 [label="UC02 · Cadastrar solicitante"];
+ uc3 [label="UC03 · Consultar acervo"]; uc4 [label="UC04 · Registrar retirada"];
+ uc5 [label="UC05 · Consultar movimentações"]; uc6 [label="UC06 · Registrar devolução"];
+ }
+ actor -- {uc1 uc2 uc3 uc4 uc5 uc6};
+}

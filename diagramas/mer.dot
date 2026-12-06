@@ -1,0 +1,11 @@
+digraph {
+ graph [rankdir=TB, bgcolor=white, pad=.15, nodesep=.40, ranksep=.55];
+ node [shape=record, style=filled, fillcolor="#eef6fa", color="#466480", fontname="DejaVu Sans", fontsize=13, margin="0.13,0.085"];
+ edge [color="#466480", fontname="DejaVu Sans", fontsize=10, arrowhead=none];
+ e [label="{equipment|PK id\lUQ asset_tag\lname\l}"];
+ b [label="{borrower|PK id\lUQ registration\lname\l}"];
+ l [label="{loan|PK id\lFK equipment_id\lFK borrower_id\lchecked_out_on\ldue_on\lreturned_on (opcional)\l}"];
+ {rank=same; e; b;}
+ e -> l [taillabel="1", headlabel="0..*", label=" histórico", labeldistance=1.65];
+ b -> l [taillabel="1", headlabel="0..*", label=" histórico", labeldistance=1.65];
+}

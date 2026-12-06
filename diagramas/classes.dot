@@ -1,0 +1,13 @@
+digraph {
+ graph [rankdir=TB, bgcolor=white, pad=.15, nodesep=.30, ranksep=.55];
+ node [shape=record, style=filled, fillcolor="#eef6fa", color="#466480", fontname="DejaVu Sans", fontsize=12, margin="0.13,0.085"];
+ edge [color="#466480", fontname="DejaVu Sans", fontsize=10];
+ e [label="{Equipment|+ asset_tag: str\l+ name: str\l|+ register(asset_tag, name)\l}"];
+ b [label="{Borrower|+ registration: str\l+ name: str\l|+ register(registration, name)\l}"];
+ l [label="{Loan|+ equipment_id: int\l+ borrower_id: int\l+ checked_out_on: date\l+ due_on: date\l|+ checkout(equipment_id, borrower_id, due_on, today)\l}"];
+ s [label="{LoanStore|+ connection: Connection\l|+ register_checkout(loan)\l+ register_return(loan_id, today)\l+ history()\l}"];
+ {rank=same; e; b;}
+ s -> l [style=dashed, label=" usa"];
+ l -> e [arrowhead=none, taillabel="0..*", headlabel="1", label=" refere-se por ID", labeldistance=1.6];
+ l -> b [arrowhead=none, taillabel="0..*", headlabel="1", label=" refere-se por ID", labeldistance=1.6];
+}
